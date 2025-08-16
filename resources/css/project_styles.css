@@ -1,0 +1,158 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
+.container {
+    width: 1400px;
+    margin: 50px auto;
+}
+
+.card {
+    border: 3px solid black;
+    padding: 20px;
+}
+
+.top-bar {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.project-select {
+    padding:10px 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    min-width:700px;
+}
+
+.btn {
+    padding: 10px 15px;
+    font-size: 16px;
+    border: 1px solid #000;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.btn:hover {
+    background-color: #797777;
+}
+
+
+.task-list {
+    border: 1px solid #bbb;
+    padding: 15px;
+    min-height: 150px;
+}
+
+.task-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #ccc;
+    padding: 8px;
+    margin-bottom: 10px;
+}
+
+.drag-handle {
+    cursor: move;
+    font-size: 20px;
+    user-select: none;
+}
+
+.priority-badge {
+    font-weight: bold;
+    padding: 2px 5px;
+    border: 1px solid #000;
+}
+
+.task-name {
+    flex-grow: 1;
+    font-size: 25px;
+}
+
+.task-created {
+    font-size: 15px;
+    color: #2b2a2a;
+}
+
+.btn-edit,.btn-delete {
+    padding: 4px 8px;
+    border: 1px solid #000;
+    background-color: transparent;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.btn-edit:hover {
+    background-color: #008000;
+}
+
+
+.btn-delete:hover {
+    background-color: #ff0000;
+}
+
+
+/* adding media query for responsiveness */
+@media (min-width: 991px) and (max-width: 1200px) {
+    .project-select {
+        min-width: 500px;   /* reduce dropdown width for laptops */
+    }
+
+    .btn {
+        padding: 8px 12px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 991px) {
+
+    .project-select {
+        min-width: 400px;
+    }
+
+    .task-name {
+        font-size: 20px;
+    }
+
+    .btn {
+        font-size: 14px;
+        padding: 6px 10px;
+    }
+}
+
+@media (max-width: 767px) {
+    .top-bar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .project-select {
+        min-width: 100%;
+        width:100%;
+    }
+
+    .btn {
+        width: 100%;
+        font-size: 13px;
+        padding: 6px 10px;
+    }
+
+    .task-row {
+        flex-direction: column;
+        gap: 5px;
+        align-items: flex-start;
+    }
+
+    .task-name {
+        font-size: 18px;
+    }
+}
