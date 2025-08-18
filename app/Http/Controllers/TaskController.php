@@ -5,8 +5,18 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Task;
 
+
+/**
+ * TaskController
+ * Handles all Task-related AJAX actions including:
+ * creating a new task, deleting a task, editing task name,
+ * loading tasks by project, and reordering
+ * tasks based on drag-and-drop to update priority.
+ */
 class TaskController extends Controller
 {
+
+    // creasts tasks and sets the priority for each tasks based on the result returns the response to front end
     public function store(Request $request){
         $request->validate([
             'name' => 'required|string|max:255',
@@ -38,7 +48,7 @@ class TaskController extends Controller
 
     }
 
-
+    //deletes the tasks
     public function delete(Task $task)
     {
         if ($task->delete()) {
@@ -54,6 +64,7 @@ class TaskController extends Controller
         }
     }
 
+    // updated the tasks, based on the result returns the response
     public function update(Request $request, Task $task){
         $request->validate([
             'name' => 'required|string|max:255',
@@ -75,6 +86,7 @@ class TaskController extends Controller
         }
     }
 
+    // returns specfic tasks by project is to the AJAX front end
     public function getByProject($project_id){
         $tasks = Task::where('project_id', $project_id)
                     ->orderBy('priority')
@@ -86,6 +98,7 @@ class TaskController extends Controller
         return response()->json($tasks);
     }
 
+    // This method mainly responsible for reordering tasks for the priority
     public function reorder(Request $request){
         $taskIds = $request->input('task_ids');
         $updated = false;

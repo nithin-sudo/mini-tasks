@@ -14,6 +14,7 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <!-- supplying specific routes and token for JS -->
     <script>
         const csrfToken = "{{ csrf_token() }}";
         const projectStoreRoute = "{{ route('projects.store') }}";
@@ -22,6 +23,7 @@
     @vite('resources/js/project_tasks.js')
 </head>
 <body>
+    <!-- outer container box -->
     <main class="container">
         <div class="card">
             <h1>Task Management System</h1>

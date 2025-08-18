@@ -120,6 +120,7 @@ $(document).on('click', '.btn-delete', function(e){
     }));
 });
 
+
 $(document).on('click', '.btn-edit', function(e){
     let id = $(this).data('id');
     let name = $(this).data('name');
@@ -127,6 +128,8 @@ $(document).on('click', '.btn-edit', function(e){
     $('#editTaskId').val(id);
     $('#editTaskName').val(name);
 });
+
+
 
 
 $('#editTaskForm').on('submit', function(e){
@@ -163,6 +166,8 @@ $('#editTaskForm').on('submit', function(e){
     });
 })
 
+
+
 $('#projectDropdown').on('change', function(){
     let projectId = $(this).val();
 
@@ -174,6 +179,8 @@ $('#projectDropdown').on('change', function(){
         }
     });
 });
+
+
 
 function renderTasks(tasks){
     let html = '';
