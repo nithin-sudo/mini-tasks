@@ -85,6 +85,33 @@ class TaskController extends Controller
 
         return response()->json($tasks);
     }
+
+    public function reorder(Request $request){
+        $taskIds = $request->input('task_ids');
+        $updated = false;
+
+        foreach($taskIds as $index => $id){
+            $task = Task::where('id',$id)->update(['priority' => $index + 1]);
+            if($task) {
+                $updated = true;
+            }
+        }
+
+        if($updated){
+            return response()->json([
+                'status'  => 'success',
+                'message' => 'Task priorities updated'
+            ]);
+        } else {
+            return response()->json([
+                'status'  => 'error',
+                'message' => 'Could not update priorities'
+            ], 500);
+        }
+
+        return response()->json(['status' => 'success']);
+    }
+
 }
 
 

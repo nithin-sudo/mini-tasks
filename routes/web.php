@@ -15,3 +15,6 @@ Route::delete('/tasks/{task}', [TaskController::class, 'delete'])->name('tasks.d
 Route::put('/tasks/{task}', [TaskController::class, 'update'])->name('tasks.update');
 
 Route::get('/projects/{project}/tasks', [TaskController::class, 'getByProject'])->name('tasks.byProject');
+
+Route::post('/tasks/reorder', [TaskController::class, 'reorder'])->name('tasks.reorder');
+

@@ -183,7 +183,7 @@ function renderTasks(tasks){
     }else {
         tasks.forEach(task => {
             html += `
-                <div class="task-row">
+                <div class="task-row" data-id = "${task.id}">
                     <span class="drag-handle"><i class="fa-solid fa-grip-vertical"></i></span>
                     <span class="priority-badge">#${ task.priority }</span>
                     <span class="task-name">${ task.name }</span>
@@ -197,3 +197,41 @@ function renderTasks(tasks){
 
     $('#taskListContainer').html(html);
 }
+
+
+$('#taskListContainer').sortable({
+    handle: '.drag-handle',
+    update: function(event, ui){
+        console.log("order");
+
+        let taskIds = [];
+        $('#taskListContainer .task-row').each(function(){
+            taskIds.push($(this).data('id'));
+        });
+        console.log(taskIds);
+
+        Swal.fire({
+            title: 'Updating Priority',
+            alloOutsideClick: false,
+            didOpen:() => {
+                Swal.showLoading();
+            }
+        });
+
+        $.ajax({
+            url:'/tasks/reorder',
+            method: 'POST',
+            data:{
+                task_ids: taskIds,
+                _token: csrfToken
+            },
+            success: function(response){
+                if(response.status === 'success') {
+                    //triggers project dropdown and refetches with updated priorities
+                    $('#projectDropdown').trigger('change');
+                }
+                Swal.close();
+            }
+        });
+    }
+})
